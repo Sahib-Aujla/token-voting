@@ -13,6 +13,10 @@ contract DeployContracts is ScaffoldETHDeploy {
         Voting challenge = new Voting(address(drt), 86400);
 
         drt.setVotingContract(address(challenge));
+
+        drt.transferOwnership(0x62b856f0040964A75dcCa546eBAC8aE239A27182);
+        drt.nTokens(0x62b856f0040964A75dcCa546eBAC8aE239A27182);
+
         console.logString(string.concat("Voting deployed at: ", vm.toString(address(challenge))));
     }
 }

@@ -3,7 +3,7 @@
 pragma solidity ^0.8.19;
 
 import { IERC20 } from "../lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol";
-
+import { console } from "../lib/forge-std/src/console.sol";
 // Good luck!
 
 contract Voting {
@@ -88,16 +88,16 @@ contract Voting {
     }
 
     function removeVotes(address voter) external onlyTokenAddress {
-        // if (hasVoted[voter] == false) {
-        //     revert Voting__VoterNotVoted();
-        // }
-        uint256 tokenBalance = token.balanceOf(msg.sender);
+        uint256 tokenBalance = token.balanceOf(voter);
         if (votes[voter] == VoteType.FOR) {
+            console.log("before", votesFor);
             votesFor -= tokenBalance;
+            console.log("after", votesFor);
         } else if (votes[voter] == VoteType.AGAINST) {
             votesAgainst -= tokenBalance;
         }
         hasVoted[voter] = false;
+        votes[voter] = VoteType.ABSENT;
         emit VotesRemoved(voter, tokenBalance);
     }
 }

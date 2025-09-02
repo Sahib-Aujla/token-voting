@@ -13,10 +13,6 @@ contract DecentralizedResistanceToken is ERC20, Ownable(msg.sender) {
         _mint(msg.sender, initialSupply);
     }
 
-    function nTokens(address a) external {
-        _mint(a, 1000 * 10 ** 18);
-    }
-
     function setVotingContract(address _votingContract) external onlyOwner {
         votingContract = _votingContract;
     }

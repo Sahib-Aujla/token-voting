@@ -6,6 +6,4 @@ import { console2 } from "../lib/forge-std/src/console2.sol";
 
 // Good luck!
 
-contract Voting{
-    
-}
+contract Voting { }

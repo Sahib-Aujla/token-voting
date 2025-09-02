@@ -7,24 +7,20 @@ import { console2 } from "../lib/forge-std/src/console2.sol";
 import { Voting } from "./Voting.sol";
 
 contract DecentralizedResistanceToken is ERC20, Ownable(msg.sender) {
-  address public votingContract;
+    address public votingContract;
 
-  constructor(
-    uint256 initialSupply
-  ) ERC20("DecentralizedResistanceToken", "DRT") {
-    _mint(msg.sender, initialSupply);
-  }
-
-  function setVotingContract(
-    address _votingContract
-  ) external onlyOwner {
-    votingContract = _votingContract;
-  }
-
-  function _update(address from, address to, uint256 amount) internal override {
-    if (votingContract != address(0) && from != address(0)) {
-      Voting(votingContract).removeVotes(from);
+    constructor(uint256 initialSupply) ERC20("DecentralizedResistanceToken", "DRT") {
+        _mint(msg.sender, initialSupply);
     }
-    super._update(from, to, amount);
-  }
+
+    function setVotingContract(address _votingContract) external onlyOwner {
+        votingContract = _votingContract;
+    }
+
+    function _update(address from, address to, uint256 amount) internal override {
+        if (votingContract != address(0) && from != address(0)) {
+            Voting(votingContract).removeVotes(from);
+        }
+        super._update(from, to, amount);
+    }
 }
